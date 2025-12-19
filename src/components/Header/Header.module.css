@@ -1,0 +1,148 @@
+.header {
+    width: 100%;
+    border-bottom: 1px solid var(--border-light);
+    background-color: var(--surface-light);
+    padding: 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.container {
+    max-width: 80rem;
+    /* max-w-7xl */
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logoContainer {
+    height: 2.5rem;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Removed fixed width and border-radius to fit new logo shape */
+}
+
+.logoImage {
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+}
+
+.title {
+    font-size: 1.25rem;
+    /* text-xl */
+    font-weight: 700;
+    /* font-bold */
+    letter-spacing: -0.025em;
+    /* tracking-tight */
+    color: var(--text-main);
+    margin: 0;
+}
+
+.nav {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .nav {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+}
+
+.link {
+    font-size: 0.875rem;
+    /* text-sm */
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.link:hover {
+    color: var(--text-main);
+}
+
+.activeLink {
+    font-weight: 700;
+    color: var(--text-main);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.125rem;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.notificationBtn {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    background-color: var(--background-light);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.2s;
+}
+
+.notificationBtn:hover {
+    background-color: #e5e5e5;
+    /* neutral-200 */
+}
+
+.badge {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.625rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: #ef4444;
+    /* red-500 */
+    border-radius: 9999px;
+    border: 1px solid var(--surface-light);
+}
+
+.profileBtn {
+    height: 2.5rem;
+    padding: 0 1.25rem;
+    border-radius: 9999px;
+    background-color: var(--primary-color);
+    color: #fff;
+    /* White text on blue primary */
+    font-size: 0.875rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: filter 0.2s;
+}
+
+.profileBtn:hover {
+    filter: brightness(1.1);
+}
+
+.profileText {
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

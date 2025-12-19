@@ -1,0 +1,43 @@
+.appContainer {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background-light);
+    color: var(--text-main);
+}
+
+.main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* padding: 3rem 1rem;  py-12 px-4 */
+    padding: 3rem 1rem;
+}
+
+@media (min-width: 768px) {
+    .main {
+        padding: 2rem;
+    }
+}
+
+.pageContent {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

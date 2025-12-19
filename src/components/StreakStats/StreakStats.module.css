@@ -1,0 +1,88 @@
+.container {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.title {
+    font-size: 0.875rem;
+    /* text-sm */
+    font-weight: 500;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.375rem;
+    /* gap-1.5 */
+    height: 3rem;
+    /* h-12 */
+}
+
+.barGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    cursor: default;
+    /* group hover effect handled on bar */
+}
+
+.bar {
+    width: 0.5rem;
+    /* w-2 */
+    border-radius: 9999px;
+    transition: all 0.2s;
+    background-color: rgba(0, 123, 255, 0.4);
+    /* primary/40 (approx) */
+}
+
+/* Specific styling logic */
+.barGroup:hover .bar {
+    transform: scaleY(1.1);
+    /* Simple hover effect */
+}
+
+.barActive {
+    background-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+    /* height set inline */
+}
+
+.barEmpty {
+    height: 0.5rem !important;
+    background-color: #e5e5e5;
+    /* neutral-200 */
+}
+
+/* Past days with data but not active (handled by opacity in JS usually, or here) */
+/* In HTML: 
+   M: bg-primary/40
+   T: bg-primary/20
+   W: bg-primary/60
+   T: bg-primary/30
+   F: bg-primary (active)
+   S: neutral-200
+*/
+/* I used a generic primary/40 for now. Let's make it vary if needed, or stick to simple. 
+   The React code uses `style={{ height }}` which works. 
+   I can add opacity classes if I really want to match the varied opacity.
+   For simplicity and cleanliness, I'll stick to one color for past, one for active.
+*/
+
+.label {
+    font-size: 0.625rem;
+    /* text-[10px] */
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #a3a3a3;
+    /* neutral-400 */
+}
+
+.labelActive {
+    color: var(--text-main);
+}

@@ -1,0 +1,324 @@
+.card {
+    width: 100%;
+    max-width: 640px;
+    background-color: var(--surface-light);
+    border-radius: 1rem;
+    /* rounded-xl (default md is 0.375, usually customize. code.html says rounded-xl) */
+    /* code.html used rounded-xl but tailwind config said xl: 3rem?? Wait.
+       code.html: border-radius: { DEFAULT: "1rem", lg: "2rem", xl: "3rem" }
+       So rounded-xl is 3rem in code.html context?
+       Let's stick to standard nice rounded corners, e.g. 1.5rem or 1rem.
+       The config overrides DEFAULT to 1rem.
+    */
+    border-radius: 1rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    transition: all 0.3s ease;
+}
+
+@media (min-width: 768px) {
+    .card {
+        padding: 2.5rem;
+    }
+}
+
+.header {
+    text-align: center;
+}
+
+.title {
+    font-size: 1.875rem;
+    /* text-3xl */
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    color: var(--text-main);
+    margin: 0 0 0.5rem 0;
+}
+
+@media (min-width: 768px) {
+    .title {
+        font-size: 2.25rem;
+        /* text-4xl */
+    }
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin: 0;
+}
+
+.moodSection {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.moodTrack {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0.5rem;
+    /* sm:px-8 */
+    position: relative;
+}
+
+@media (min-width: 640px) {
+    .moodTrack {
+        padding: 0 2rem;
+    }
+}
+
+.connector {
+    position: absolute;
+    top: 50%;
+    left: 2rem;
+    right: 2rem;
+    height: 4px;
+    background-color: #f5f5f5;
+    /* neutral-100 */
+    transform: translateY(-50%);
+    z-index: 0;
+    border-radius: 9999px;
+}
+
+.moodButton {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.moodCircle {
+    width: 3rem;
+    /* size-12 */
+    height: 3rem;
+    border-radius: 9999px;
+    background-color: white;
+    border: 2px solid #f5f5f5;
+    /* neutral-100 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.moodButton:hover .moodCircle,
+.moodButton:focus .moodCircle {
+    transform: scale(1.1);
+    border-color: var(--primary-color);
+}
+
+.moodIcon {
+    font-size: 1.875rem;
+    /* text-3xl */
+    color: #a3a3a3;
+    /* neutral-400 */
+    transition: color 0.3s;
+}
+
+.moodButton:hover .moodIcon {
+    color: #525252;
+    /* neutral-600 */
+}
+
+/* Selected State */
+.moodCircle.selected {
+    width: 3.5rem;
+    /* size-14 */
+    height: 3.5rem;
+    margin-top: -0.25rem;
+    background-color: var(--primary-color);
+    border: 4px solid white;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    transform: scale(1.1);
+    /* ring-2 ring-primary/20 */
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.moodCircle.selected .moodIcon {
+    color: white;
+    /* was text-neutral-900 on yellow, but white on blue looks better? Or dark text? */
+    /* User request: "blue". Blue background usually needs white text. */
+    color: white;
+}
+
+/* Wait, in HTML: text-neutral-900 on bg-primary (#f9f506 yellow).
+   With bg-primary (#007bff blue), text should be white.
+*/
+
+.moodLabel {
+    font-size: 0.75rem;
+    /* text-xs */
+    font-weight: 700;
+    color: var(--text-muted);
+    opacity: 0;
+    position: absolute;
+    top: 3.5rem;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.moodButton:hover .moodLabel {
+    opacity: 1;
+}
+
+.labelVisible {
+    opacity: 1;
+    color: var(--text-main);
+    top: 4rem;
+    /* Adjusted for larger selected circle */
+}
+
+.divider {
+    height: 1px;
+    background-color: #f5f5f5;
+    width: 100%;
+}
+
+.contextSection {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.sectionTitle {
+    font-size: 1.125rem;
+    /* text-lg */
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.chipContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.chip {
+    height: 2.25rem;
+    padding: 0 1.25rem;
+    border-radius: 9999px;
+    background-color: #f5f5f5;
+    /* neutral-100 */
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.chip:hover {
+    border-color: #e5e5e5;
+}
+
+.activeChip {
+    background-color: var(--primary-color);
+    color: white;
+    /* White text on blue */
+    border-color: var(--primary-color);
+    font-weight: 700;
+}
+
+.activeChip:hover {
+    filter: brightness(1.1);
+}
+
+.noteSection {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.label {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-left: 0.25rem;
+}
+
+.textareaWrapper {
+    position: relative;
+}
+
+.textarea {
+    width: 100%;
+    border-radius: 0.75rem;
+    /* rounded-xl */
+    background-color: #fafafa;
+    /* neutral-50 */
+    border: 1px solid #e5e5e5;
+    /* neutral-200 */
+    color: var(--text-main);
+    padding: 1rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    resize: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 1px var(--primary-color);
+}
+
+.editIcon {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    color: #a3a3a3;
+    pointer-events: none;
+}
+
+.actionSection {
+    padding-top: 0.5rem;
+}
+
+.checkInBtn {
+    width: 100%;
+    height: 3.5rem;
+    border-radius: 9999px;
+    background-color: var(--primary-color);
+    color: white;
+    /* White on blue */
+    font-size: 1.125rem;
+    /* text-lg */
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 14px rgba(0, 123, 255, 0.4);
+    /* tailored to blue */
+    transition: all 0.2s;
+}
+
+.checkInBtn:hover {
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+.checkInBtn:active {
+    transform: translateY(0);
+}
