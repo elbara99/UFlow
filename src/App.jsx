@@ -16,10 +16,7 @@ function App() {
             <Route path="/mood" element={<Mood />} />
             <Route path="/calendar" element={<Calendar />} />
             <Route path="/resources" element={<Resources />} />
-            {/* Redirect default to mood if desired, or keep home. 
-                Given user request "convert it", and "header with router", 
-                I'll keep standard routing. 
-            */}
+            
           </Routes>
         </main>
       </div>

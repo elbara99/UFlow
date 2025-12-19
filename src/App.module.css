@@ -11,7 +11,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    /* padding: 3rem 1rem;  py-12 px-4 */
+    
     padding: 3rem 1rem;
 }
 
@@ -25,10 +25,37 @@
     width: 100%;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
     gap: 2rem;
     animation: fadeIn 0.5s ease-out;
 }
+.pageContent h1{
+   
+  font-size: 4rem;
+  text-align: center;
+  padding: 2rem;
+}
+.container p{
+    text-align: center;
+}
+.text_bg {
+  background: rgba(171, 197, 255, 0.502);
+  height: 30px;
+  max-width: 650px;
+  margin: auto;
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.text_bg p {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-top: -0.6rem;
+}
+
+
+
 
 @keyframes fadeIn {
     from {

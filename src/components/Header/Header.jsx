@@ -9,11 +9,10 @@ const Header = () => {
       <div className={styles.container}>
         <div className={styles.brand}>
           <div className={styles.logoContainer}>
-            {/* Using the image provided by user as logo, falling back to icon if needed, 
-                but user specifically asked to use the png. Code below uses the png. */}
+           
             <img src={logo} alt="UFlow Logo" className={styles.logoImage} />
           </div>
-          <h1 className={styles.title}>UFlow</h1>
+         
         </div>
 
         <nav className={styles.nav}>

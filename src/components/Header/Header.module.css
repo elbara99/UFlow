@@ -34,7 +34,7 @@
 
 .logoImage {
     width: auto;
-    height: 100%;
+    height: 7rem;
     object-fit: contain;
 }
 
@@ -51,6 +51,9 @@
 
 .nav {
     display: none;
+}
+.actions{
+    padding:0 3rem;
 }
 
 @media (min-width: 768px) {
@@ -104,7 +107,7 @@
 
 .notificationBtn:hover {
     background-color: #e5e5e5;
-    /* neutral-200 */
+   
 }
 
 .badge {
@@ -114,7 +117,7 @@
     width: 0.5rem;
     height: 0.5rem;
     background-color: #ef4444;
-    /* red-500 */
+  
     border-radius: 9999px;
     border: 1px solid var(--surface-light);
 }
@@ -125,7 +128,7 @@
     border-radius: 9999px;
     background-color: var(--primary-color);
     color: #fff;
-    /* White text on blue primary */
+ 
     font-size: 0.875rem;
     font-weight: 700;
     border: none;

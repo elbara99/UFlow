@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import styles from './MoodCard.module.css';
 
 const MoodCard = () => {
-    const [selectedMood, setSelectedMood] = useState('Okay'); // Default to 'Okay' as in HTML
-    const [selectedChips, setSelectedChips] = useState(['Exams']); // Default to 'Exams'
+    const [selectedMood, setSelectedMood] = useState('Okay'); 
+    const [selectedChips, setSelectedChips] = useState(['Exams']); 
     const [note, setNote] = useState('');
 
     const moods = [
@@ -33,7 +33,7 @@ const MoodCard = () => {
 
             <div className={styles.moodSection}>
                 <div className={styles.moodTrack}>
-                    {/* Connector Line */}
+                 
                     <div className={styles.connector}></div>
 
                     {moods.map((mood) => {

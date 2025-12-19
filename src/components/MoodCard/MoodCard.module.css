@@ -3,13 +3,7 @@
     max-width: 640px;
     background-color: var(--surface-light);
     border-radius: 1rem;
-    /* rounded-xl (default md is 0.375, usually customize. code.html says rounded-xl) */
-    /* code.html used rounded-xl but tailwind config said xl: 3rem?? Wait.
-       code.html: border-radius: { DEFAULT: "1rem", lg: "2rem", xl: "3rem" }
-       So rounded-xl is 3rem in code.html context?
-       Let's stick to standard nice rounded corners, e.g. 1.5rem or 1rem.
-       The config overrides DEFAULT to 1rem.
-    */
+   
     border-radius: 1rem;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
     padding: 2rem;
@@ -31,7 +25,7 @@
 
 .title {
     font-size: 1.875rem;
-    /* text-3xl */
+  
     font-weight: 900;
     letter-spacing: -0.05em;
     color: var(--text-main);
@@ -41,7 +35,7 @@
 @media (min-width: 768px) {
     .title {
         font-size: 2.25rem;
-        /* text-4xl */
+   
     }
 }
 
@@ -62,7 +56,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 0 0.5rem;
-    /* sm:px-8 */
+
     position: relative;
 }
 
@@ -79,7 +73,7 @@
     right: 2rem;
     height: 4px;
     background-color: #f5f5f5;
-    /* neutral-100 */
+  
     transform: translateY(-50%);
     z-index: 0;
     border-radius: 9999px;
@@ -100,12 +94,12 @@
 
 .moodCircle {
     width: 3rem;
-    /* size-12 */
+    
     height: 3rem;
     border-radius: 9999px;
     background-color: white;
     border: 2px solid #f5f5f5;
-    /* neutral-100 */
+
     display: flex;
     align-items: center;
     justify-content: center;
@@ -121,45 +115,40 @@
 
 .moodIcon {
     font-size: 1.875rem;
-    /* text-3xl */
+
     color: #a3a3a3;
-    /* neutral-400 */
+
     transition: color 0.3s;
 }
 
 .moodButton:hover .moodIcon {
     color: #525252;
-    /* neutral-600 */
+ 
 }
 
-/* Selected State */
 .moodCircle.selected {
     width: 3.5rem;
-    /* size-14 */
+  
     height: 3.5rem;
     margin-top: -0.25rem;
     background-color: var(--primary-color);
     border: 4px solid white;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     transform: scale(1.1);
-    /* ring-2 ring-primary/20 */
+
     box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
 
 .moodCircle.selected .moodIcon {
     color: white;
-    /* was text-neutral-900 on yellow, but white on blue looks better? Or dark text? */
-    /* User request: "blue". Blue background usually needs white text. */
+  
     color: white;
 }
 
-/* Wait, in HTML: text-neutral-900 on bg-primary (#f9f506 yellow).
-   With bg-primary (#007bff blue), text should be white.
-*/
 
 .moodLabel {
     font-size: 0.75rem;
-    /* text-xs */
+  
     font-weight: 700;
     color: var(--text-muted);
     opacity: 0;
@@ -177,7 +166,7 @@
     opacity: 1;
     color: var(--text-main);
     top: 4rem;
-    /* Adjusted for larger selected circle */
+   
 }
 
 .divider {
@@ -194,7 +183,7 @@
 
 .sectionTitle {
     font-size: 1.125rem;
-    /* text-lg */
+ 
     font-weight: 700;
     color: var(--text-main);
     display: flex;
@@ -214,7 +203,7 @@
     padding: 0 1.25rem;
     border-radius: 9999px;
     background-color: #f5f5f5;
-    /* neutral-100 */
+
     color: var(--text-muted);
     font-size: 0.875rem;
     font-weight: 500;
@@ -233,7 +222,7 @@
 .activeChip {
     background-color: var(--primary-color);
     color: white;
-    /* White text on blue */
+
     border-color: var(--primary-color);
     font-weight: 700;
 }
@@ -262,11 +251,11 @@
 .textarea {
     width: 100%;
     border-radius: 0.75rem;
-    /* rounded-xl */
+
     background-color: #fafafa;
-    /* neutral-50 */
+
     border: 1px solid #e5e5e5;
-    /* neutral-200 */
+
     color: var(--text-main);
     padding: 1rem;
     font-family: inherit;
@@ -299,9 +288,9 @@
     border-radius: 9999px;
     background-color: var(--primary-color);
     color: white;
-    /* White on blue */
+
     font-size: 1.125rem;
-    /* text-lg */
+
     font-weight: 700;
     border: none;
     cursor: pointer;
@@ -310,7 +299,7 @@
     justify-content: center;
     gap: 0.5rem;
     box-shadow: 0 4px 14px rgba(0, 123, 255, 0.4);
-    /* tailored to blue */
+
     transition: all 0.2s;
 }
 

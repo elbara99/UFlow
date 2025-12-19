@@ -1,11 +1,19 @@
 import React from 'react';
 import styles from '../App.module.css';
-
+import Footer from './Footer.jsx'
 export const Home = () => (
-    <div className={styles.pageContent}>
-        <h1 style={{ fontSize: '2rem', fontWeight: 'bold' }}>Welcome Home</h1>
-        <p>This is a placeholder for the Home page.</p>
-    </div>
+   <div className={styles.pageContent}>
+    <div className={styles.container}>
+  <h1 style={{ fontSize: '2rem', fontWeight: 'bold' }}>
+      Your day, your opportunities!!
+  </h1>
+  <div className={styles.text_bg}>
+  <p>
+     Get personalized suggestions based on your mood, interests, and available
+    opportunities—today and ahead
+  </p></div></div>
+  <Footer/>
+</div>
 );
 
 export const Calendar = () => (
